@@ -1,0 +1,15 @@
+/* KBZ dimensional UI: no transforms on canvases or text, no animated shadows. */
+.kbz-depth148-label{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;font-size:11px;color:var(--mu)}.kbz-depth148-label select{min-height:30px;max-width:130px}
+:root[data-kbz-depth148=depth],:root[data-kbz-depth148=soft]{--kbz-depth-edge:#ffffff24;--kbz-depth-shadow:#06111f70;--kbz-depth-tint:#ffffff07;--kbz-depth-button:linear-gradient(180deg,#ffffff12,#0000000d);--kbz-depth-panel:linear-gradient(150deg,#ffffff08,transparent 65%)}
+:root[data-theme=light][data-kbz-depth148]{--kbz-depth-edge:#ffffffd0;--kbz-depth-shadow:#334d6728;--kbz-depth-tint:#ffffff65;--kbz-depth-button:linear-gradient(180deg,#ffffffa0,#7a9bc01a);--kbz-depth-panel:linear-gradient(150deg,#ffffff80,transparent 65%)}
+:root[data-kbz-depth148=depth] :is(#kbz-workspace,#left,#right,#ptray){background-image:var(--kbz-depth-panel);box-shadow:inset 0 1px 0 var(--kbz-depth-edge),0 3px 9px var(--kbz-depth-shadow)}
+:root[data-kbz-depth148=depth] :is(#kbz-workspace,#left,#right,#ptray,dialog,#kbz51) button:not(:disabled){background-image:var(--kbz-depth-button);box-shadow:inset 0 1px 0 var(--kbz-depth-edge),0 2px 3px var(--kbz-depth-shadow);border-bottom-width:2px}
+:root[data-kbz-depth148=depth] :is(#kbz-workspace,#left,#right,#ptray,dialog,#kbz51) button:active:not(:disabled){box-shadow:inset 0 2px 4px var(--kbz-depth-shadow)}
+:root[data-kbz-depth148=depth] dialog{box-shadow:0 16px 48px #0006,0 2px 0 var(--kbz-depth-edge) inset}
+:root[data-kbz-depth148=depth] :is(dialog>header,#kbz51 .kbz51-shell>header,.ult-hero,.live143-card){background-image:var(--kbz-depth-panel);box-shadow:inset 0 1px 0 var(--kbz-depth-edge)}
+:root[data-kbz-depth148=soft] :is(#kbz-workspace,#left,#right,#ptray,dialog>header){background-image:var(--kbz-depth-panel);box-shadow:inset 0 1px 0 var(--kbz-depth-edge)}
+:root[data-kbz-depth148=soft] :is(#kbz-workspace,#left,#right,dialog,#kbz51) button:not(:disabled){background-image:var(--kbz-depth-button)}
+#kbz-doc106 :is(input,textarea),#kbz-ultimate126 textarea,#kbz-assistant :is(input,textarea){user-select:text;-webkit-user-select:text;cursor:text;pointer-events:auto;touch-action:auto}
+#kbz-doc106 :is(input,textarea,select):focus-visible,#kbz-ultimate126 textarea:focus-visible,#kbz-assistant :is(input,textarea):focus-visible{outline:2px solid #38bdf8;outline-offset:2px}
+#kbz-doc106 .d148-hint{font-size:11px;opacity:.85;margin:7px 0 10px}#d106-loadmeta{width:100%;text-align:start}#kbz-doc106 aside input:not([type=file]),#kbz-doc106 aside textarea{font-size:14px;min-height:36px}#ult-question{font-size:15px;line-height:1.5;min-height:84px}
+@media(max-width:850px){.kbz-depth148-label{white-space:normal}}
