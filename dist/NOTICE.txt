@@ -1,0 +1,72 @@
+KBZ LED Mapper — modified edition of TileSmith 3.13.0
+Original program copyright (c) 2026 Callum Davenport-Lambton.
+Upstream source: https://github.com/kingof9x/TileSmith
+Program code: GPL-3.0-or-later. See LICENSE. This is an unofficial derivative.
+Modified on 2026-12-09: name, new KBZ icon, output names, separate project/settings paths, new original procedural 2D technicians for cabinet builds and tile repairs, replacement generic colour bars, removal of original character assets and embedded third-party pattern images, disabled upstream auto-update and feedback sending. No original logo or technician artwork is distributed. SpoutDX is supplied under its separate included license. Electron and Koffi are fetched by npm and retain their own licenses; NDI and external FFmpeg are not bundled.
+The supplied HTML is the editable application source. No Windows executable was built or tested in this environment. Verify engineering figures and live output independently before any show.
+
+Added original KBZ quick-start manual and local manual window. Original upstream manual is not redistributed.
+
+Release preparation modification, 2026-12-10: updated package maintainer and homepage metadata and current installation documentation. Original upstream attribution and licence notices retained. Koffibhard reports a successful local Windows installation of the earlier 9.9 installer; this revised package has not been rebuilt or independently tested on Windows. Third-party asset and dependency licence review is outstanding.
+
+Launch preview modification, 2026-12-10: event recovery checkpoint, explicit autosave failure reporting, mapping project import size limit, and version metadata updated. Original legal notices retained.
+
+Crew handover modification, 2026-12-10: synchronized rear installer for mapping build and 3D installation. Existing character assets retained.
+
+9.9.3: shared cabinet transfer with tracked glove pose, rear installer platform, and mapping hoist-follow preview. Stage pair/team mode lifts the receiver platform as the cabinet approaches its target. Projected sprite illustration; not physics, depth-aware rigging or safe work-at-height guidance.
+
+9.9.4: improved shared-grip blending, perspective-projected cabinet face and grip positions, distance-based stage gait, corrected return direction, receiver identity and platform tracking during mapping hoists. Illustrative projected sprites, not rigged 3D humans or safety guidance.
+
+9.9.9 modification, 2026-12-10: multi-wall offline processor planning and patch exports. Original copyright and third-party notices retained.
+
+10.0.0 Platinum modification, 2026-12-10: unified dashboard, searchable inherited catalogues, engineering wiring reports, local project and milestone records, optional media output canvas pacing, and calculation regression tests. Original copyright, GPL and third-party notices retained. No native Windows installer or hardware verification performed.
+
+11.0.0 release candidate: added launch center, optional local recovery history, release checklist, manual KBZ release check, additional translations, and Windows/macOS build configuration. GPL and original notices retained; neither native build nor signing verified.
+
+12.8 QR label generator includes Kazuhiko Arase QRCode (MIT), adapted for Node by qrcode-terminal; see app/QR-LICENSE.txt.
+
+2026-12-11 — WebGL engineering development milestone (version unchanged): added original procedural WebGL 2 renderer, cabinet/route adapter, validation tests and source-provenance documentation. Generic geometry, no new third-party rendering dependencies. The existing derivative remains GPL-3.0-or-later, original notices retained; complete independence and commercial release not established. See WEBGL-DEVELOPMENT.md and LICENSING-AND-INDEPENDENCE.md.
+
+Independence migration phase 1: added KBZ data-chain planner and compatibility tests. Original planner retained for power; GPL obligations unchanged. No proprietary clearance claimed.
+
+2026-12-12 - Independence migration Phase 10 (development; version unchanged): modular edit-history engine, safer undo/redo failure handling, provenance inventory and regression evidence. Earlier copyright and licence notices remain in force. Combined edition remains GPL-3.0-or-later; no clean-room certification, proprietary clearance or separate commercial licence is claimed.
+
+2026-12-12 - Independence migration Phase 11 (development; version unchanged): modular master frame orchestration, layer scheduling, lock-ring effects, animation clock, redraw gating and requestAnimationFrame/idle timer management. Original attribution and licence notices remain in force. Combined edition remains GPL-3.0-or-later; no clean-room certification, proprietary clearance or separate commercial licence is claimed.
+
+2026-12-12 - Independence migration Phase 12 (development; version unchanged): modular project snapshot capture, history image references, typed restoration, preflight validation and best-effort rollback. Previous notices remain applicable. Combined edition remains GPL-3.0-or-later; no proprietary clearance or clean-room certification is claimed.
+
+2026-12-12 - Independence migration Phase 13 (development; version unchanged): fixed-path main-process session storage, named preload capabilities, authorized IPC, confirmed session reset and desktop security status. Previous notices remain in force. Legacy native outputs retain renderer Node access; this is not a fully isolated or security-certified desktop, clean-room implementation or proprietary licensing clearance. Combined edition remains GPL-3.0-or-later.
+
+2026-12-12 - Independence migration Phase 14 (development; version unchanged): named main-process native discovery, FFmpeg encoder lifecycle and preset export services, constrained frame transport and regression evidence. Existing native SDK bindings, add-on installation and other legacy renderer privileges remain. Earlier attribution and licences remain in force; the combined edition remains GPL-3.0-or-later. No security certification, clean-room status or proprietary clearance asserted.
+
+2026-12-12 - Independence migration Phase 15 (development; version unchanged): dated release evidence dashboard, offline access to the retained licence notices, static source-package preflight and expanded provenance inventory. Original notices remain applicable. No separate commercial licence, legal clearance, native platform verification or proprietary release approval is claimed.
+
+2026-12-12 - Independence migration Phase 16 (development; version unchanged): NDI SDK binding and sender lifecycle moved into a dedicated Electron utility-process service, with bounded frame requests, cancellation and recovery. Remaining shared-texture SDKs and add-on operations retain renderer Node access. Previous notices remain applicable. The combined edition remains GPL-3.0-or-later; no legal independence, native platform certification or proprietary release approval is claimed.
+
+2026-12-12 - Independence migration Phase 17 (development; version unchanged): shared texture sender ownership, bounded Spout sender reuse, cleanup and frame policy migrated to a dedicated renderer module. Native SDK bindings remain in the renderer; native-platform validation and legal clearance remain outstanding. Prior attribution and licence terms remain applicable.
+
+Independence migration Phase 18: managed runtime setup, local FFmpeg digest verification and licence access; removed disabled automatic installer implementation. Existing GPL obligations remain.
+
+Independence migration Phase 19: shared texture SDK operations and graphics adapter discovery moved to dedicated utility-process adapters; existing ABI retained. Target-platform validation, complete renderer isolation and licensing clearance remain outstanding. Combined application remains GPL-3.0-or-later.
+
+Independence migration Phase 20: renderer platform metadata moved to a named sandbox-compatible preload; main window configured with Node integration disabled, context isolation and sandbox enabled. Actual Electron enforcement, hardware validation and licensing clearance remain outstanding. Earlier attribution and GPL-3.0-or-later terms remain applicable.
+
+Independence migration Phase 22 (2026-12-12): bounded native worker frame reuse, cache-token validation, acknowledgement latency and logical payload diagnostics. Existing native ABI retained. Native performance and legal clearance remain unverified. Earlier attribution and GPL-3.0-or-later terms remain applicable.
+
+Independence migration Phase 23 (2026-12-12): independent output cadence, bounded rotating canvas dispatch, redundant status query reduction, readback reuse and scheduling diagnostics. Existing native ABI retained. Physical native output and legal clearance remain unverified. Earlier attribution and GPL-3.0-or-later terms remain applicable.
+
+Independence migration Phase 24 (2026-12-12): bounded renderer GPU readback pool, acknowledgement-owned pixel leases, full-resolution CPU fallback and logical memory diagnostics. Native hardware verification and legal clearance remain outstanding. Earlier attribution and GPL-3.0-or-later terms remain applicable.
+
+Independence migration Phase 25 (2026-12-12): compatibility-informed wall painter, explicit installed-cabinet and route-paint boundaries, layered PSD/SVG assembly, bounded format fields and Unicode layer-name correction. Existing GPL terms and attribution remain applicable. Native and legal acceptance remain outstanding.
+
+Independence migration Phase 26 (2026-12-12): staged project and equipment restoration, custom tile conflict remapping across canvases, receiving-card collision checks, deferred library commits, and rollback diagnostics. Compatibility-informed GPL-3.0-or-later derivative; earlier notices and terms remain applicable. Native storage and legal acceptance remain outstanding.
+
+Independence migration Phase 27 (2026-12-12): scoped vector recorder, PDF format writer and paginated engineering report tables. Compatibility-informed GPL-3.0-or-later derivative; original copyright and terms remain applicable. Legal and native acceptance remain outstanding.
+
+Independence migration Phase 28 (2026-12-12): flowing binder front matter and location keys, Unicode text-mask fallback with ActualText, and sampled SVG arc geometry correction. Compatibility-informed GPL-3.0-or-later derivative. Existing copyright and terms remain applicable. Proprietary and native acceptance remain outstanding.
+
+Independence migration Phase 29 (2026-12-12): paginated pull sheets with location and department continuation, shared physical label packing and sheet composition, and structural read-back checks for the existing experimental processor export. Vendor binary writer and label content/panel helpers remain inherited. Earlier attribution and GPL-3.0-or-later terms remain applicable. No vendor, native hardware or legal clearance is asserted.
+
+Independence migration Phase 30 (2026-12-12): compatibility-informed cable label document model and shared bounded HTML/PDF panel geometry; commit-aware IndexedDB connections, workspace checkpoint guards and tab-switch correction. Existing GPL-3.0-or-later terms and copyright notices remain applicable. Vendor acceptance, native storage and legal clearance remain outstanding.
+
+Independence migration Phase 31 (2026-12-12): compatibility-informed bounded master-layer cache and viewport transform utilities. Existing GPL-3.0-or-later terms and earlier attributions remain applicable. No clean-room, native GPU, hardware or proprietary rights claim.

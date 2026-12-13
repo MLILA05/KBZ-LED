@@ -1,0 +1,8 @@
+/* Phase 28: platform font raster fallback; no font files distributed. GPL-3.0-or-later. */
+(function(root,factory){const api=factory();if(typeof window==='undefined'&&typeof module==='object')module.exports=api;else root.KBZUnicodeText=api})(globalThis,function(){'use strict';
+function create(makeCanvas){const metrics=makeCanvas().getContext('2d'),family='Arial, Helvetica, sans-serif',scale=4;
+ function font(ctx,size,bold){ctx.font=(bold?'bold ':'')+size+'px '+family;ctx.textAlign='left';ctx.textBaseline='alphabetic';ctx.direction='ltr'}
+ function measure(t,size,bold){font(metrics,size*scale,bold);return metrics.measureText(t).width/scale}
+ function rasterize(t,size,bold){const px=size*scale;if(!(px>0&&px<=2048))throw RangeError('Unicode PDF font size out of bounds');font(metrics,px,bold);const m=metrics.measureText(t),left=Math.ceil(Math.max(0,m.actualBoundingBoxLeft))+2,right=Math.ceil(Math.max(m.width,m.actualBoundingBoxRight,0))+2,ascent=Math.ceil(Math.max(m.actualBoundingBoxAscent,0))+2,descent=Math.ceil(Math.max(m.actualBoundingBoxDescent,0))+2,w=left+right,h=ascent+descent;if(w>32768||h>8192||w*h>8000000)throw RangeError('Unicode PDF text raster exceeds limit');const cv=makeCanvas();cv.width=w;cv.height=h;const c=cv.getContext('2d',{willReadFrequently:true});font(c,px,bold);c.fillStyle='#000';c.fillText(t,left,ascent);const a=c.getImageData(0,0,w,h).data,stride=Math.ceil(w/8),data=new Uint8Array(stride*h);for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(a[(y*w+x)*4+3]>=128)data[y*stride+(x>>3)]|=128>>(x&7);cv.width=cv.height=1;return {w,h,data,left:left/scale,descent:descent/scale,displayWidth:w/scale,displayHeight:h/scale}}
+ return {measure,rasterize};}
+return {create};});

@@ -1,0 +1,50 @@
+/* 13.6: layout-only corrections. Retain every existing control and event handler. */
+#app #left,#app #right{scrollbar-gutter:stable;min-width:0;overscroll-behavior:contain}
+#app #left .row,#app #right .row{min-width:0;flex-wrap:wrap;align-items:center;gap:6px}
+#app #left .row>button:not(.sw):not(.wpb),#app #right .row>button:not(.sw):not(.wpb){flex:0 1 auto;max-width:100%;min-width:min-content;white-space:normal;overflow-wrap:anywhere;line-height:1.35}
+#app #left .row>input,#app #right .row>input,#app #left .row>select,#app #right .row>select{min-width:0;max-width:100%}
+#app #left details.subd[open]::details-content{overflow:visible}
+#app #left #pcabCards{display:grid;gap:7px;min-width:0;container-type:inline-size}
+#app #left #pcabCards .pcab{padding:10px;margin:0;border-radius:8px;background:var(--pn);min-width:0}
+#app #left #pcabCards .pcabh{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 8px;align-items:center}
+#app #left #pcabCards .pcabh b{font-size:12px;grid-column:1;overflow-wrap:anywhere}
+#app #left #pcabCards .pcabh span{grid-column:1;grid-row:2;min-width:0;font-size:11px;line-height:1.35;overflow-wrap:anywhere}
+#app #left #pcabCards .pcabh button{grid-column:2;grid-row:1/3;min-width:28px;min-height:28px}
+#app #left #pcabCards .pcab .row{margin-top:7px}
+#app #left #pcabCards .pchip{min-height:28px;padding:4px 8px}
+#app #left #pcabCards .p136-actions{display:grid;grid-template-columns:minmax(0,1fr);gap:7px;padding:9px 0 3px;background:var(--pn);border-bottom:1px solid var(--ln);margin-bottom:4px}
+#app #left #pcabCards .p136-actions>button{width:100%;min-width:0;max-width:100%;min-height:36px;padding:8px;line-height:1.3;text-align:center;white-space:normal;overflow-wrap:normal;word-break:normal;font:600 12px/1.3 system-ui,sans-serif;flex:none}
+#app #left #pcabCards .p136-actions>[data-dact=autopatch]{background:#0d7490;color:#fff;border-color:#38bdf8}
+@container (min-width:310px){#app #left #pcabCards .p136-actions{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#ptray .ptbar>button{flex:0 1 auto;max-width:100%;min-width:min-content;white-space:normal;line-height:1.3;padding:7px 9px}
+#ptray{container-type:inline-size;scrollbar-gutter:stable}
+#ptray .p115-rack .ptslots{grid-template-columns:repeat(auto-fit,minmax(min(100%,148px),1fr))}
+#ptray .p115-bank,#ptray .p115-rack{scrollbar-gutter:stable}
+@container (max-width:480px){#ptray .p115-body{grid-template-columns:minmax(0,1fr)}#ptray .p115-bank,#ptray .p115-rack{max-height:190px}}
+#app .kbz-w-controls,#app #bar,#app #kbz68-tabs,#app .mw-head-actions{min-width:0;flex-wrap:wrap}
+#app .kbz-w-controls>button,#app #bar>button,#app #kbz68-tabs button,#app .mw-head-actions button{flex-shrink:0;max-width:100%;white-space:normal;line-height:1.3}
+#app .kbz-w-controls>select,#app #bar>select{max-width:100%;min-width:0}
+#app #kbz68-menu summary{white-space:normal}
+/* Dialogs: preserve existing grid structure and internal scrolling; avoid forced clipping of text. */
+dialog{max-width:calc(100vw - 16px);max-height:calc(100dvh - 16px)}
+dialog header{flex-wrap:wrap;min-width:0;gap:8px}
+dialog header>div{min-width:0;max-width:100%}
+dialog header h2{overflow-wrap:anywhere}
+dialog button:not([hidden]),#kbz51.stage134 button:not([hidden]){max-width:100%;line-height:1.35;white-space:normal;overflow-wrap:anywhere}
+dialog button:focus-visible,#kbz51.stage134 button:focus-visible{outline:2px solid #55c4d9;outline-offset:2px}
+#kbz51.stage134 .s134-row{gap:7px}#kbz51.stage134 .s134-row>button{flex:0 1 auto;min-width:min-content;min-height:34px}
+#kbz51.stage134 aside .kbz51-actions{flex-wrap:wrap;gap:6px}
+#kbz51.stage134 aside .kbz51-actions>button{flex:1 0 auto;min-width:min-content}
+#kbz-event117 .s134-generator-pop{max-height:45vh;overflow:auto}
+#kbz-estimate135 .est135-sectionhead{flex-wrap:wrap}#kbz-estimate135 .est135-actions>button{flex:0 1 auto}
+@media(max-width:1050px){#kbz-estimate135 table{min-width:550px}#kbz-estimate135 .est135-table{overflow:auto}}
+@media(max-width:900px){#app.v132.mw-layout:not(.kbz-focus)[data-v132-custom=true],#app.v132.mw-layout:is(.no-eng,.mw-inspector-off):not(.kbz-focus)[data-v132-custom=true]{grid-template-columns:minmax(0,1fr)}#app.mw-layout>main{height:max(75vh,500px)}}
+/* Reserve more of a laptop display for the mapping canvas. Expanded mode remains available. */
+#ptray:not(.p115-expanded){max-height:34%}
+#app.v132 #kbz-workspace{padding:7px 12px 6px}
+#app.v132 .kbz-w-controls{gap:4px;margin-top:5px}
+#app.v132 #kbz68-tabs{margin-top:5px;padding-top:5px}
+#app.v132 .v132-shortcuts{margin-top:4px}
+#app.mw-layout #bar{padding:5px 10px;gap:4px}
+#app.v132 #kbz-workspace .v132-shortcuts button{padding:4px 8px}
+#ptray .p115-body{gap:8px}

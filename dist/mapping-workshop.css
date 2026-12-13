@@ -1,0 +1,49 @@
+/* Mapping Workshop 10.0.2: layout only; existing rendering, project and output dimensions unchanged. */
+#app.mw-layout{--mw-ac:#1585a5;--mw-surface:var(--pn);--mw-muted:var(--mu);font-family:system-ui,sans-serif;grid-template-columns:266px minmax(0,1fr) 252px}
+:root[data-theme=dark] #app.mw-layout{--mw-ac:#6bd2e6}
+#app.mw-layout.no-eng,#app.mw-layout.mw-inspector-off{grid-template-columns:266px minmax(0,1fr) 0}
+#app.mw-layout.mw-inspector-off>#right{display:none!important}
+#app.mw-layout>#left,#app.mw-layout>#right{padding:14px 12px 24px;min-width:0;background:var(--mw-surface)}
+#app.mw-layout>#left>h1{font:700 16px system-ui,sans-serif;letter-spacing:-.4px;margin:0 0 5px}
+#app.mw-layout>#left>h1+div{font-size:11px;margin-bottom:15px}
+#app.mw-layout>#left>details{border:1px solid var(--ln);border-radius:10px;padding:0 10px 10px;margin-top:12px}
+#app.mw-layout>#left>details>summary{font:700 14px system-ui,sans-serif;padding:12px 0}
+#app.mw-layout>#left>details.mw-inactive{display:none!important}
+#app.mw-layout .mw-nav{display:grid;gap:9px;margin:16px 0 4px}
+#app.mw-layout .mw-steps{display:grid;gap:4px}
+#app.mw-layout .mw-step{display:flex;align-items:center;gap:10px;text-align:left;border:1px solid transparent;border-radius:7px;padding:8px 10px;font:600 13px system-ui,sans-serif;background:transparent;color:var(--tx)}
+#app.mw-layout .mw-step:hover{border-color:var(--ln)}
+#app.mw-layout .mw-step[aria-pressed=true]{background:var(--kbz-input,var(--bg));border-color:var(--mw-ac);color:var(--mw-ac)}
+#app.mw-layout .mw-num{font:600 10px system-ui,sans-serif;color:var(--mu);letter-spacing:.5px}
+#app.mw-layout .mw-hint{font-size:12px;line-height:1.45;color:var(--mu);margin:0 2px}
+#app.mw-layout .mw-quick{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+#app.mw-layout .mw-quick:empty{display:none}
+#app.mw-layout .mw-quick button,#app.mw-layout .mw-all{padding:6px 5px;font:600 11px system-ui,sans-serif;border-radius:6px;white-space:normal}
+#app.mw-layout .mw-all{width:100%;text-align:center;color:var(--mu);background:transparent;border-style:dashed}
+#app.mw-layout #kbz-workspace{padding:9px 12px 7px;background:var(--mw-surface);display:block}
+#app.mw-layout #kbz-workspace>div:first-child{display:flex;align-items:baseline;gap:10px}
+#app.mw-layout .kbz-w-title{font:700 18px system-ui,sans-serif;letter-spacing:-.45px}
+#app.mw-layout .kbz-w-sub{font:600 10px system-ui,sans-serif;color:var(--mw-ac);letter-spacing:.7px}
+#app.mw-layout .kbz-w-controls{gap:5px;margin-top:7px;align-items:center}
+#app.mw-layout .kbz-w-controls>button,#app.mw-layout .kbz-w-controls>select,#app.mw-layout #kbz68-menu summary,#app.mw-layout .mw-head-actions button{font:600 11px system-ui,sans-serif;padding:6px 8px;border-radius:6px}
+#app.mw-layout .mw-head-actions{display:flex;gap:5px;margin-left:auto}
+#app.mw-layout .mw-head-actions button[aria-pressed=true],#app.mw-layout .mw-head-actions button[aria-expanded=true]{border-color:var(--mw-ac);color:var(--mw-ac)}
+#app.mw-layout #kbz68-tabs{gap:5px;padding-top:6px;margin-top:7px;flex-wrap:wrap}
+#app.mw-layout #kbz68-tabs:not(.mw-project-expanded)>:is(#kbz68-name,#kbz68-rename,#kbz68-close,#kbz68-save,#kbz68-manage){display:none}
+#app.mw-layout #kbz68-tabs button,#app.mw-layout #kbz68-tabs input{font-size:11px;padding:4px 7px}
+#app.mw-layout #kbz68-tablist{flex-wrap:wrap}
+#app.mw-layout #bar{padding:6px 12px;gap:5px;flex-wrap:wrap;align-items:center;background:var(--mw-surface)}
+#app.mw-layout #bar button{font:600 11px system-ui,sans-serif;padding:6px 8px;border-radius:6px}
+#app.mw-layout #bar .mw-extra:not(.live):not(.tgon):not(:has(.live,.tgon)){display:none!important}
+#app.mw-layout #bar:not(.mw-more-open)>.bar-split{display:none}
+#app.mw-layout #bar:not(.mw-more-open)>#fpsl{display:none}
+#app.mw-layout #bar #zbox{position:static;inset:auto;padding:0;background:transparent;font-size:11px}
+#app.mw-layout #bar #zbox input{width:72px}
+#app.mw-layout #vp{min-height:0;background-color:var(--bg)}
+#app.mw-layout #kbz-status{padding:8px 12px;gap:5px 14px;font:11px system-ui,sans-serif}
+#app.mw-layout.kbz-focus .mw-inspect{display:none}
+#app.mw-layout.kbz-focus{grid-template-columns:minmax(0,1fr)!important}
+@media(max-width:1100px) and (min-width:901px){#app.mw-layout{grid-template-columns:228px minmax(0,1fr) 225px}#app.mw-layout.no-eng,#app.mw-layout.mw-inspector-off{grid-template-columns:228px minmax(0,1fr) 0}}
+@media(max-width:900px){#app.mw-layout,#app.mw-layout.no-eng,#app.mw-layout.mw-inspector-off{grid-template-columns:1fr;height:auto;grid-template-rows:auto}#app.mw-layout>main{order:1;height: max(75vh,500px)}#app.mw-layout>#left{order:2;height:auto}#app.mw-layout>#right{order:3;height:auto}#app.mw-layout .mw-steps{display:flex;flex-wrap:wrap}#app.mw-layout .mw-step{flex:1;min-width:80px}#app.mw-layout .mw-quick{grid-template-columns:repeat(auto-fit,minmax(100px,1fr))}#app.mw-layout .mw-head-actions{margin-left:0}#app.mw-layout #bar{overflow:visible}#app.mw-layout #bar #zbox{position:static}}
+/* Keep the step selector compact so the editing form remains visible. */
+@media(min-width:901px){#app.mw-layout .mw-steps{grid-template-columns:1fr 1fr}#app.mw-layout .mw-step{padding:8px 6px;gap:6px}#app.mw-layout .mw-step:last-child{grid-column:1/-1}}

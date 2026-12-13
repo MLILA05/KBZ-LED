@@ -1,0 +1,2 @@
+/* Refresh generated power controls when language changes. Avoid storing translated markup as source text. */
+(()=>{'use strict';document.addEventListener('change',e=>{if(!e.target.matches?.('select[data-lang]'))return;try{const cards=document.getElementById('pcabCards'),tray=document.getElementById('ptray');if(cards){cards.__h=null;pcabUI()}if(tray&&!trayDrag){tray.__h=null;trayUI(DSX,true)}}catch(err){console.error('Power panel language refresh:',err)}})})();

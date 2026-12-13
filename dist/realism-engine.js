@@ -1,0 +1,9 @@
+/* Generic visual geometry, independent of engineering assignments. GPL-3.0-or-later. */
+(function(root,factory){const api=factory();if(typeof module==='object'&&module.exports&&typeof window==='undefined')module.exports=api;else root.KBZRealism=api})(typeof window==='undefined'?globalThis:window,function(){'use strict';
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+const components=[['frame','Aluminium-style frame','Generic visual frame; alloy and load rating unverified.'],['supply','Power supply compartment','Illustrative position; electrical rating and internal arrangement unverified.'],['receiver','Receiving card compartment','Illustrative position; card model and location unverified.'],['data','Data connectors','Generic input/output positions; actual connector arrangement unverified.'],['power','Power connectors','Generic input/output positions; actual connector arrangement unverified.'],['handles','Carry handles','Illustrative handles, not certified lifting points.'],['locks','Cabinet locks','Illustrative alignment/locking hardware; not a structural design.'],['vents','Cooling vents','Generic ventilation detail; no thermal performance claimed.']];
+function connector(m,kind,out=false){const v=m.v;return [(v[4][0]+v[5][0])/2+(kind==='data'?(out?.08:.28):(out?-.08:-.28))*m.width,(v[4][1]+v[7][1])/2+(kind==='data'?.315:.355)*m.height,-m.d-4]}
+function cable(a,b,bend=0.5){const drop=20+clamp(Number(bend)||0,0,1)*Math.min(180,Math.hypot(b[0]-a[0],b[1]-a[1])*.24);const z=Math.min(a[2],b[2])-drop;return [a,[a[0],a[1],z],[b[0],b[1],z],b]}
+function cubic(p,t){t=clamp(t,0,1);const u=1-t;return p[0].map((_,i)=>u*u*u*p[0][i]+3*u*u*t*p[1][i]+3*u*t*t*p[2][i]+t*t*t*p[3][i])}
+function phase(time,speed,reverse=false){const f=((time*speed/1600)%1+1)%1;return reverse?1-f:f}
+return {components,connector,cable,cubic,phase};});

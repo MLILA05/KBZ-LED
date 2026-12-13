@@ -1,0 +1,19 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later
+ * Phase 12: compatibility-informed snapshot and restore primitives. Not clean-room certified. */
+(function(root,factory){const api=factory();if(typeof window==='undefined'&&typeof module==='object')module.exports=api;else root.KBZProjectSnapshot=api})(globalThis,()=>{'use strict';
+ const imageKeys=new Set(['patImg','boxImg']);
+ const own=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
+ const record=v=>v!==null&&typeof v==='object'&&!Array.isArray(v);
+ function copy(v){if(v===undefined||v===null||typeof v!=='object')return v;return JSON.parse(JSON.stringify(v))}
+ const imageSource=v=>typeof v?.__src==='string'&&v.__src?v.__src:null;
+ function fields(value,keys,mode='file',clone=copy){const out={};for(const k of keys)out[k]=imageKeys.has(k)?(mode==='file'?imageSource(value[k]):value[k]):clone(value[k]);return out}
+ function settings(value,skip,clone=copy){const excluded=new Set(skip),out={};for(const k of Object.keys(value))if(!excluded.has(k))out[k]=clone(value[k]);return out}
+ function canvasEntries(input,mode,clone){return input.canvases.map((c,i)=>{const active=i===input.active,entry={name:c.name,cw:active?input.S.cw:c.cw,ch:active?input.S.ch:c.ch,cur:active?input.cur:c.cur,walls:active?null:c.walls.map(w=>fields(w,input.keys,mode,clone))};return mode==='history'?{o:c,...entry}:entry})}
+ function capture(input){const out={sv:24,S:settings(input.S,input.skip),walls:input.walls.map(w=>fields(w,input.keys)),cur:input.cur,ac:input.active,cvs:canvasEntries(input,'file',copy),crew:input.crew.map(c=>[c[0],c[1],imageSource(c[2]),c[3],c[4]||'']),logo:imageSource(input.logo),dvd:imageSource(input.dvd),ut:{}};for(const w of [...input.walls,...input.canvases.filter((_,i)=>i!==input.active).flatMap(c=>c.walls),input.S])if(own(input.catalogue,w.preset))out.ut[w.preset]=copy(input.catalogue[w.preset]);return out}
+ function history(input,clone=copy){return {S:settings(input.S,input.skip,clone),walls:input.walls.map(w=>fields(w,input.keys,'history',clone)),cur:input.cur,crew:input.crew.map(c=>c.slice()),logo:input.logo,dvd:input.dvd,cv:{ac:input.active,list:canvasEntries(input,'history',clone)}}}
+ function typed(target,source,keys,limits,{arrays=false,skip=[],clone=copy}={}){const excluded=new Set(skip);for(const k of keys){if(excluded.has(k)||!own(source,k)||!own(target,k))continue;let v=source[k],old=target[k];if(typeof v!==typeof old||v===null&&old!==null||arrays&&Array.isArray(v)!==Array.isArray(old))continue;if(typeof v==='number'){if(!Number.isFinite(v))continue;const l=limits[k];if(l)v=Math.max(l[0],Math.min(l[1],v))}target[k]=clone(v)}return target}
+ function prepare(value,validate){if(!validate(value))throw Error('Invalid project structure');const text=JSON.stringify(value);const result=JSON.parse(text,(k,v)=>{if(k==='__proto__')throw Error('Unsupported project property');return v});if(!validate(result))throw Error('Invalid project structure');if(result.crew!=null&&(!Array.isArray(result.crew)||result.crew.some(c=>!Array.isArray(c))))throw Error('Invalid crew records');if(result.cvs!=null&&(!Array.isArray(result.cvs)||result.cvs.some(c=>!record(c)||c.walls!=null&&!Array.isArray(c.walls))))throw Error('Invalid canvas records');return result}
+ function image(src,create,onReady,onFailure){if(typeof src!=='string'||!/^data:image\//i.test(src))return null;const im=create();im.__src=src;im.onload=()=>onReady?.(im);im.onerror=()=>onFailure?.(im);im.src=src;return im}
+ function transaction({prepare,capture,apply,rollback}){let next,prior;try{next=prepare();prior=capture()}catch(error){return {ok:false,error,stage:'preflight',rollbackError:null}}try{apply(next);return {ok:true}}catch(error){let rollbackError=null;try{rollback(prior)}catch(e){rollbackError=e}return {ok:false,error,stage:'apply',rollbackError}}}
+ return {copy,imageSource,fields,settings,capture,history,typed,prepare,image,transaction};
+});
